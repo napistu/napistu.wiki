@@ -42,7 +42,7 @@ The two main use cases we're supporting with MCP server are:
 Having defined what the server can do during component registration, `napistu.mcp.server.initialize_components` will now use the `ServerProfile` to populate the component-level caches of the enabled components. This is done by calling the `initialize_components` function for each enabled component. As an example, the `initialize_components` function for the `codebase` component looks like:
 
 ```python
-async def initialize_components(mcp: FastMCP) -> bool:
+async def initialize_components() -> bool:
     """
     Initialize codebase components.
     """

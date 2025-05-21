@@ -10,12 +10,19 @@ Napistu MCP server functionality is divided into multiple components which can b
 - `documentation` aggregates the major sources of documentation for the project
     - READMEs - directly read as markdown from GitHub raw urls
     - Issues & PRs - read using the GitHub Python package from all project repositories
-
-- `execution`
-- `tutorials`
+    - Wiki - loads the markdown pages from this Wiki
+- `execution` is meant to access and modify a user's Python environment. The scope and utility of this functionality is still being evaluated.  Minimally, this could involve registering an `sbml_dfs` object and easily querying its attributes and structure. e.g., what species is BRCA. More ambitiously, we could expose methods for querying network graphs to support automated scientists.
+- `tutorials` indexes the Jupyter notebooks in [tutorials](https://github.com/napistu/napistu/tree/main/tutorials). This involves downloading notebooks from raw GitHub urls and reading them as markdown using `nbformat`. Notebooks are cached locally in a `napistu_data` directory. This approach was used over reading local files because the mcp server can be run with just that `napistu-py` package and this approach avoids the need to clone the `napistu` repository into the serving environment. 
 
  can be configured in multiple ways to support multiple use cases. These configurations 
 
 Two key use cases are:
 
 - Remote 
+
+
+MCP services
+- resource
+- tools
+
+Workflow

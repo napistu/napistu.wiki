@@ -22,3 +22,7 @@ Algorithms:
     - Neighborhoods
     - Network propagation
     - [Precomputed Distances](https://github.com/napistu/napistu/wiki/Pre%E2%80%90computed-distances)
+
+Usability:
+
+- [Using the Napistu MCP server](https://github.com/napistu/napistu/wiki/Model-Context-Protocol-(MCP)-server)

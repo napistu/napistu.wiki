@@ -37,12 +37,24 @@ The two main use cases we're supporting with MCP server are:
     - **_session_context** used by the `execution` component to access functions by name
     - **_session_object** used by the `execution` component to access object
 
-
-
 ### Initializing components
 
-MCP services
-- resource
-- tools
+Having defined what the server can do during component registration, `napistu.mcp.server.initialize_components` will now use the `ServerProfile` to populate the component-level caches of the enabled components. This is done by calling the `initialize_components` function for each enabled component. As an example, the `initialize_components` function for the `codebase` component looks like:
 
-Workflow
+```python
+async def initialize_components(mcp: FastMCP) -> bool:
+    """
+    Initialize codebase components.
+    """
+    global _codebase_cache
+
+    # Load documentation from the ReadTheDocs API
+    _codebase_cache["modules"] = await codebase_utils.read_read_the_docs(NAPISTU_PY_READTHEDOCS_API)
+
+    # Extract functions and classes from the modules
+    _codebase_cache["functions"], _codebase_cache["classes"] = codebase_utils.extract_functions_and_classes_from_modules(_codebase_cache["modules"])
+
+    return True
+```
+
+Each component has a separate utility library (e.g., `codebase_utils.py`) which contains component-level ETL functions.

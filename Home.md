@@ -26,3 +26,4 @@ Algorithms:
 Usability:
 
 - [Using the Napistu MCP server](https://github.com/napistu/napistu/wiki/Model-Context-Protocol-(MCP)-server)
+- [GitHub Actions - `napistu-py`](https://github.com/napistu/napistu/wiki/GitHub-Actions-%E2%80%90-napistu%E2%80%90py)

@@ -1,44 +1,16 @@
 This document describes the automated CI/CD pipeline that handles code quality, testing, versioning, and deployment through five interconnected workflows.
 
 ## Pipeline Flow
-```mermaid
-graph TD
-    A[Push to Feature Branch] -->|Triggers| B[test.yml<br/>Quick Test]
-    C[Push/PR to main] -->|Triggers| D[ci.yml<br/>Full CI Suite]
-    D -->|On Success| E[version_release.yml<br/>Version Check & Tag]
-    E -->|Creates Tag| F[release.yml<br/>Publish Release]
-    F -->|On Success| G[deploy.yml<br/>Cloud Run Deployment]
-    
-    B -->|Pass| H[Ready for Main]
-    F --> I[📦 PyPI + Docker + GitHub Release]
-    G --> J[🚀 Live MCP Server]
-    
-    K[Manual Release] -.->|Optional| F
-    L[Manual Deploy] -.->|Optional| G
-    
-    style A fill:#e1f5fe
-    style C fill:#e1f5fe
-    style K fill:#fce4ec
-    style L fill:#fce4ec
-    style B fill:#fff3e0
-    style D fill:#f3e5f5
-    style E fill:#e8f5e8
-    style F fill:#ffebee
-    style G fill:#e3f2fd
-    style H fill:#f1f8e9
-    style I fill:#e8f5e8
-    style J fill:#e3f2fd
-```
 
-**Legend:**
-- 🔵 Blue: Trigger events (code pushes)
-- 🟠 Orange: Feature branch validation
-- 🟣 Purple: Main branch CI
-- 🟢 Green: Version management
-- 🔴 Red: Release & build
-- 🌐 Cyan: Cloud deployment
-- 🌸 Pink: Manual triggers
-- ✅ Light colors: Outcomes
+```mermaid
+graph LR
+    A[Feature Push] --> B[Quick Test] --> H[✅ Ready]
+    C[Main Push/PR] --> D[Full CI] --> E[Version] --> F[Release] --> G[Deploy]
+    F --> I[📦 Publish]
+    G --> J[🚀 Live]
+    K[Manual Release] -.-> F
+    L[Manual Deploy] -.-> G
+```
 
 ## Workflow Details
 

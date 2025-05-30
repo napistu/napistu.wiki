@@ -23,7 +23,7 @@ Algorithms:
     - Network propagation
     - [Precomputed Distances](https://github.com/napistu/napistu/wiki/Pre%E2%80%90computed-distances)
 
-Usability:
+For Napistu developers:
 
 - [Using the Napistu MCP server](https://github.com/napistu/napistu/wiki/Model-Context-Protocol-(MCP)-server)
 - [GitHub Actions - `napistu-py`](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py)

@@ -1,7 +1,30 @@
-Napistu has an Model Context Protocol (MCP) server which allows AI tools to easily comb through its documentation, codebase, and call key functions. Its core functionality is included in the napistu.mcp subpackage which can be installed with:
+Napistu has a Model Context Protocol (MCP) server which allows AI tools to easily comb through its documentation, codebase, and call key functions.
+
+## 🌐 Production MCP Server
+
+A documentation server is deployed to Google Cloud Run as part of our [Github Actions Workflows](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new). Cursor, Claude and other GenAI tools can be directly configured to use this service.
+
+The service is available at: https://napistu-mcp-server-844820030839.us-west1.run.app
+
+## Creating local MCP servers or clients.
+
+The core functionality for creating and querying MCP servers is included in the `napistu.mcp` subpackage which can be installed with:
 
 ```bash
 uv pip install 'napistu[mcp]'
+```
+
+A FastMCP server or client can then be created using the `napistu.mcp` CLI. Here are some useful commands; detailed documentation can be found below.
+
+```bash
+# Start full development server (all components)
+python -m napistu.mcp server full
+
+# Quick health check on local development server (in another terminal)
+python -m napistu.mcp health --url http://127.0.0.1:8765
+
+# Quick health check on the remote docs server
+python -m napistu.mcp health --url https://napistu-mcp-server-844820030839.us-west1.run.app
 ```
 
 ## Components
@@ -28,7 +51,7 @@ Different use cases will require different subsets of components. The components
 The three main use cases we're supporting with MCP server are:
 
 - **local** - this functionality is in early development but it could enable agents to access and modify user's Python environments.
-- **remote** - the plan is to host a remote server which can serve Napistu documentation as endpoints which will be easily used by agentic tools like Cursor.
+- **remote** - hosts the live Cloud Run server serving Napistu documentation to AI agents and research tools.
 - **full** - combines all components for comprehensive local development and testing.
 
 ## Setting up a Server
@@ -90,8 +113,11 @@ python -m napistu.mcp server full
 Test and interact with running MCP servers:
 
 ```bash
-# Quick health check
+# Quick health check (local)
 python -m napistu.mcp health --url http://127.0.0.1:8765
+
+# Quick health check (live Cloud Run server)
+python -m napistu.mcp health --url https://napistu-mcp-server-844820030839.us-west1.run.app
 
 # List all available resources
 python -m napistu.mcp resources --url http://127.0.0.1:8765
@@ -103,7 +129,7 @@ python -m napistu.mcp read "napistu://health" --url http://127.0.0.1:8765
 python -m napistu.mcp read "napistu://codebase/summary" --output codebase.txt
 
 # Compare local and remote servers
-python -m napistu.mcp compare --local-url http://127.0.0.1:8765 --remote-url http://remote-server:8080
+python -m napistu.mcp compare --local-url http://127.0.0.1:8765 --remote-url https://napistu-mcp-server-844820030839.us-west1.run.app
 ```
 
 ### Available Resources
@@ -124,8 +150,8 @@ For programmatic access, Napistu provides client functions in `napistu.mcp.clien
 ```python
 from napistu.mcp.client import check_server_health, list_server_resources, read_server_resource
 
-# Health check
-health = await check_server_health("http://127.0.0.1:8765")
+# Health check (live server)
+health = await check_server_health("https://napistu-mcp-server-844820030839.us-west1.run.app")
 print(f"Server status: {health['status']}")
 
 # List resources
@@ -133,7 +159,7 @@ resources = await list_server_resources("http://127.0.0.1:8765")
 for resource in resources:
     print(f"Available: {resource.uri}")
 
-# Read specific resource
+# Read specific resource  
 content = await read_server_resource("napistu://health", "http://127.0.0.1:8765")
 ```
 
@@ -141,12 +167,16 @@ content = await read_server_resource("napistu://health", "http://127.0.0.1:8765"
 
 The Napistu MCP server uses FastMCP's streamable-http transport, which implements the MCP protocol over HTTP with Server-Sent Events for streaming responses. The server:
 
-- Listens on HTTP endpoints (default: `http://127.0.0.1:8765`)
+- Listens on HTTP endpoints (default: `http://127.0.0.1:8765` local, production: `https://napistu-mcp-server-844820030839.us-west1.run.app`)
 - Uses the `/mcp/` path for MCP protocol communication
 - Maintains session state for connected clients
 - Supports both JSON-RPC requests and streaming responses
 
 This design allows multiple clients to connect simultaneously and provides compatibility with standard MCP client libraries while supporting advanced streaming capabilities for large responses.
+
+## Cloud Run Deployment
+
+The production server runs on Google Cloud Run and is automatically deployed via CI/CD when versions are updated. See the [[GitHub Actions documentation](https://claude.ai/chat/link-to-pipeline-docs)](link-to-pipeline-docs) for deployment details.
 
 ## Troubleshooting
 
@@ -155,7 +185,11 @@ This design allows multiple clients to connect simultaneously and provides compa
 **Connection failures**: Ensure the server is running and accessible on the specified host/port. The health check command is useful for testing connectivity:
 
 ```bash
+# Local server
 python -m napistu.mcp health --url http://127.0.0.1:8765
+
+# Live Cloud Run server
+python -m napistu.mcp health --url https://napistu-mcp-server-844820030839.us-west1.run.app
 ```
 
 **Component initialization errors**: Check server logs during startup. Component initialization happens asynchronously and errors are logged with specific component names.
@@ -163,7 +197,7 @@ python -m napistu.mcp health --url http://127.0.0.1:8765
 **Resource not found**: Use the resources command to see available endpoints:
 
 ```bash
-python -m napistu.mcp resources --url http://127.0.0.1:8765
+python -m napistu.mcp resources --url https://napistu-mcp-server-844820030839.us-west1.run.app
 ```
 
 ### Development Workflow
@@ -175,4 +209,4 @@ For local development and debugging:
 3. List available resources: `python -m napistu.mcp resources`
 4. Test specific functionality: `python -m napistu.mcp read "napistu://codebase/summary"`
 
-For production deployment, use the remote profile and configure appropriate host/port settings for your environment.
+For production deployment, the remote profile runs automatically on Cloud Run. See the [[CI/CD documentation](https://claude.ai/chat/link-to-pipeline-docs)](link-to-pipeline-docs) for deployment details.

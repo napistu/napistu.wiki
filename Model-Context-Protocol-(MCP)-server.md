@@ -6,6 +6,19 @@ A documentation server is deployed to Google Cloud Run as part of our [Github Ac
 
 The service is available at: https://napistu-mcp-server-844820030839.us-west1.run.app
 
+A json config which works for Claude Desktop and Cursor is:
+
+```json
+{
+    "mcpServers": {
+      "napistu": {
+        "command": "npx", 
+        "args": ["mcp-remote", "https://napistu-mcp-server-844820030839.us-west1.run.app/mcp/"]
+      }
+    }
+  }
+```
+
 ## Creating local MCP servers or clients.
 
 The core functionality for creating and querying MCP servers is included in the `napistu.mcp` subpackage which can be installed with:

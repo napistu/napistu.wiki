@@ -83,12 +83,12 @@ This architecture provides:
 
 ## Profiles
 
-Different use cases will require different subsets of components. The components to include in an MCP server are defined in the `napistu.mcp.profile.ServerProfile`. A profile can be generated using `napistu.mcp.profile.get_profile` which takes a profile name and overrides as arguments. Profile names ("local" (execution), "remote" (codebase + documentation + tutorials), and "full" (codebase + documentation + execution + tutorials) provide basic templates while the overrides (e.g., enable_documentation) allow for further configuration.
+Different use cases will require different subsets of components. The components to include in an MCP server are defined in the `napistu.mcp.profile.ServerProfile`. A profile can be generated using `napistu.mcp.profile.get_profile` which takes a profile name and overrides as arguments. Profile names ("execution" (execution), "docs" (codebase + documentation + tutorials), and "full" (codebase + documentation + execution + tutorials) provide basic templates while the overrides (e.g., enable_documentation) allow for further configuration.
 
 The three main use cases we're supporting with MCP server are:
 
-- **local** - this functionality is in early development but it could enable agents to access and modify user's Python environments.
-- **remote** - hosts the live Cloud Run server serving Napistu documentation to AI agents and research tools.
+- **execution** - this functionality is in early development but it could enable agents to access and modify user's Python environments.
+- **docs** - hosts the live Cloud Run server serving Napistu documentation to AI agents and research tools.
 - **full** - combines all components for comprehensive local development and testing.
 
 ## Setting up a Server
@@ -160,7 +160,7 @@ Start MCP servers with different configurations:
 
 ```bash
 # Start server with preset configurations
-python -m napistu.mcp server start --profile remote --local
+python -m napistu.mcp server start --profile docs --local
 
 # Start local development server (execution components only)
 python -m napistu.mcp server local
@@ -281,7 +281,7 @@ This design allows multiple clients to connect simultaneously and provides compa
 
 ## Cloud Run Deployment
 
-The production server runs on Google Cloud Run and is automatically deployed via CI/CD when versions are updated. The server uses the "remote" profile by default, enabling documentation, codebase, and tutorials components while excluding execution components for security reasons.
+The production server runs on Google Cloud Run and is automatically deployed via CI/CD when versions are updated. The server uses the "docs" profile by default, enabling documentation, codebase, and tutorials components while excluding execution components for security reasons.
 
 ## Troubleshooting
 
@@ -318,4 +318,4 @@ For local development and debugging:
 3. List available resources: python -m napistu.mcp resources --local
 4. Test specific functionality: python -m napistu.mcp read "napistu://codebase/summary" --local
 
-For production deployment, the remote profile runs automatically on Cloud Run. See the [[[CI/CD documentation](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)] for deployment details.
+For production deployment, the docs profile runs automatically on Cloud Run. See the [[[CI/CD documentation](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)] for deployment details.

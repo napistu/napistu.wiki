@@ -4,4 +4,4 @@ SBML is a dialect of XML which provides a core representation of molecular speci
 
 Because SBML is XML you can work with it as raw XML (e.g., with the _xml_ Python package) but this is quite painful. Instead we primarily use the [libSBML Python package](https://sbml.org/software/libsbml/).
 
-This package provides an `SBML` class. This class can be used to validate that a file of interest is a valid SBML and report any issues that exist with it. We use a separate data structure, the `SBML_dfs`, for parsing the actual model.
+Napistu package provides an `SBML` class. This class can be used to validate that a file of interest is a valid SBML and report any issues that exist with it. We use a separate data structure, the `SBML_dfs`, for parsing the actual model.

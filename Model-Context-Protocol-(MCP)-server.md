@@ -2,7 +2,7 @@ Napistu has a Model Context Protocol (MCP) server which allows AI tools to easil
 
 ## 🌐 Production MCP Server
 
-A documentation server is deployed to Google Cloud Run as part of our [Github Actions Workflows](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new). Cursor, Claude and other GenAI tools can be directly configured to use this service.
+A documentation server is deployed to Google Cloud Run as part of our [[Github Actions Workflows](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new). Cursor, Claude and other GenAI tools can be directly configured to use this service.
 
 The service is available at: https://napistu-mcp-server-844820030839.us-west1.run.app
 
@@ -57,6 +57,30 @@ Napistu MCP server functionality is divided into multiple components which can b
 
 **health** provides server monitoring and diagnostics capabilities. This component is always enabled and monitors the status of all other components. It exposes a `napistu://health` resource that returns JSON with overall server status, individual component health, timestamp, and version information. The health component initializes last and performs status checks on all enabled components to ensure they loaded properly.
 
+## Architecture
+
+The MCP server uses a **component-based architecture** where each component is implemented as a class that encapsulates its state, initialization, and registration logic.
+
+### Component Classes
+
+Each component follows a standardized pattern based on abstract base classes:
+
+- **`ComponentState`** - Manages component data and provides standardized health checking
+- **`MCPComponent`** - Handles initialization and registration with the MCP server
+
+This architecture provides:
+- **Consistent health monitoring** - All components report status in a standardized format
+- **Graceful degradation** - Components can fail partially without breaking the entire server
+- **Better error handling** - Initialization errors are tracked and reported per-component
+- **Easier testing** - Components can be instantiated and tested independently
+
+### Component Lifecycle
+
+1. **Creation** - Components are created via `get_component()` (or `create_component()` for execution)
+2. **Initialization** - `safe_initialize()` loads data and handles errors consistently
+3. **Registration** - `register()` adds resources and tools to the MCP server
+4. **Health Monitoring** - Components provide real-time health status via their state objects
+
 ## Profiles
 
 Different use cases will require different subsets of components. The components to include in an MCP server are defined in the `napistu.mcp.profile.ServerProfile`. A profile can be generated using `napistu.mcp.profile.get_profile` which takes a profile name and overrides as arguments. Profile names ("local" (execution), "remote" (codebase + documentation + tutorials), and "full" (codebase + documentation + execution + tutorials) provide basic templates while the overrides (e.g., enable_documentation) allow for further configuration.
@@ -69,35 +93,59 @@ The three main use cases we're supporting with MCP server are:
 
 ## Setting up a Server
 
-### Registering components
+### Component Registration
 
-`napistu.mcp.server.create_server` uses an `napistu.mcp.profile.ServerProfile` and FastMCP settings (e.g., host and port) to create a `fastmcp.FastMCP` object. Then, resources and tools for each of the components are registered so they are accessible by the MCP server. Resources and tools are defined in a register_components function in each components module (e.g., `documentation.register_components(mcp)` would register the documentation components. Individual components can be quite diverse, but the two categories used by Napistu are:
-
-**resources** registers API endpoints For example, get_module_details registers an endpoint, "napistu://codebase/modules/{module_name}", which can be used to query module-level information.
-
-**tools** behave much more likely standard Python functions. Most take an argument like as function_name and read from global dictionaries pull out relevant information. The globals that are used are:
-- component-level dicts storing results from component initialization (see below). For example, _codebase_cache contains a dict for modules, classes and functions which can be accessed during resource registration and on-the-fly tool use.
-- _session_context used by the execution component to access functions by name
-- _session_object used by the execution component to access object
-
-### Initializing components
-
-Having defined what the server can do during component registration, `napistu.mcp.server.initialize_components` will now use the ServerProfile to populate the component-level caches of the enabled components. This is done by calling the initialize_components function for each enabled component. As an example, the initialize_components function for the codebase component looks like:
+`napistu.mcp.server.create_server` uses a `napistu.mcp.profile.ServerProfile` and FastMCP settings (e.g., host and port) to create a `fastmcp.FastMCP` object. Components are created and registered using the new class-based approach:
 
 ```python
-async def initialize_components() -> bool:
-    """
-    Initialize codebase components.
-    """
-    global _codebase_cache
+# Example component registration
+if config["enable_documentation"]:
+    documentation_component = documentation.get_component()
+    documentation_component.register(mcp)
 
-    # Load documentation from the ReadTheDocs API
-    _codebase_cache["modules"] = await codebase_utils.read_read_the_docs(NAPISTU_PY_READTHEDOCS_API)
+# Special handling for execution component
+if config["enable_execution"]:
+    execution_component = execution.create_component(
+        session_context=config["session_context"],
+        object_registry=config["object_registry"],
+    )
+    execution_component.register(mcp)
+```
 
-    # Extract functions and classes from the modules
-    _codebase_cache["functions"], _codebase_cache["classes"] = codebase_utils.extract_functions_and_classes_from_modules(_codebase_cache["modules"])
+Individual components define two types of endpoints:
 
-    return True
+**resources** register API endpoints. For example, get_module_details registers an endpoint, "napistu://codebase/modules/{module_name}", which can be used to query module-level information.
+
+**tools** behave much more like standard Python functions. Most take arguments and read from component state to provide relevant information.
+
+### Component Initialization
+
+`napistu.mcp.server.initialize_components` uses the ServerProfile to initialize all enabled components. Each component's `safe_initialize()` method handles:
+
+- Loading external data (ReadTheDocs API, GitHub, etc.)
+- Populating component state
+- Error handling and status tracking
+- Graceful degradation on partial failures
+
+For example, the codebase component initialization:
+
+```python
+async def initialize(self) -> bool:
+    """Initialize codebase component by loading documentation from ReadTheDocs."""
+    try:
+        # Load documentation from the ReadTheDocs API
+        modules = await codebase_utils.read_read_the_docs(NAPISTU_PY_READTHEDOCS_API)
+        self.state.codebase_cache["modules"] = modules
+        
+        # Extract functions and classes from the modules
+        functions, classes = codebase_utils.extract_functions_and_classes_from_modules(modules)
+        self.state.codebase_cache["functions"] = functions
+        self.state.codebase_cache["classes"] = classes
+        
+        return len(modules) > 0
+    except Exception as e:
+        logger.error(f"Failed to load codebase documentation: {e}")
+        return False
 ```
 
 Each component has a separate utility library (e.g., codebase_utils.py) which contains component-level ETL functions.
@@ -153,8 +201,8 @@ The MCP server exposes several resources depending on enabled components:
 - `napistu://documentation/summary` - Aggregated documentation summary
 - `napistu://codebase/summary` - Codebase structure and API overview
 - `napistu://tutorials/index` - Available tutorials and notebooks
-- `napistu-local://registry` - Execution environment registry (local profile)
-- `napistu-local://environment` - Python environment information (local profile)
+- `napistu://execution/registry` - Execution environment registry (local profile)
+- `napistu://execution/environment` - Python environment information (local profile)
 
 ## Client Library
 
@@ -176,6 +224,43 @@ for resource in resources:
 content = await read_server_resource("napistu://health", "http://127.0.0.1:8765")
 ```
 
+## Health Monitoring
+
+The server provides comprehensive health monitoring through component state tracking:
+
+### Health Status Levels
+
+- **`healthy`** - Component loaded data successfully and is functioning
+- **`inactive`** - Component initialized but has no data (not necessarily an error)
+- **`unavailable`** - Component failed to initialize due to errors
+- **`initializing`** - Component is still loading (temporary state)
+
+### Health Details
+
+Each component provides specific health information:
+
+```json
+{
+  "status": "healthy",
+  "timestamp": "2025-01-15T10:30:00Z",
+  "version": "1.2.3",
+  "components": {
+    "documentation": {
+      "status": "healthy",
+      "readme_count": 4,
+      "wiki_pages": 12,
+      "total_sections": 156
+    },
+    "codebase": {
+      "status": "healthy", 
+      "modules_count": 15,
+      "classes_count": 89,
+      "functions_count": 234
+    }
+  }
+}
+```
+
 ## Transport and Protocol
 
 The Napistu MCP server uses FastMCP's streamable-http transport, which implements the MCP protocol over HTTP with Server-Sent Events for streaming responses. The server:
@@ -189,7 +274,7 @@ This design allows multiple clients to connect simultaneously and provides compa
 
 ## Cloud Run Deployment
 
-The production server runs on Google Cloud Run and is automatically deployed via CI/CD when versions are updated. See the [[GitHub Actions documentation](https://claude.ai/chat/link-to-pipeline-docs)](link-to-pipeline-docs) for deployment details.
+The production server runs on Google Cloud Run and is automatically deployed via CI/CD when versions are updated. The server uses the "remote" profile by default, enabling documentation, codebase, and tutorials components while excluding execution components for security reasons.
 
 ## Troubleshooting
 
@@ -205,7 +290,11 @@ python -m napistu.mcp health --url http://127.0.0.1:8765
 python -m napistu.mcp health --url https://napistu-mcp-server-844820030839.us-west1.run.app
 ```
 
-**Component initialization errors**: Check server logs during startup. Component initialization happens asynchronously and errors are logged with specific component names.
+**Component initialization errors**: Check server logs during startup. Component initialization happens asynchronously and errors are logged with specific component names. Use the health endpoint to see detailed component status:
+
+```bash
+python -m napistu.mcp read "napistu://health" --url http://127.0.0.1:8765
+```
 
 **Resource not found**: Use the resources command to see available endpoints:
 
@@ -222,4 +311,10 @@ For local development and debugging:
 3. List available resources: `python -m napistu.mcp resources`
 4. Test specific functionality: `python -m napistu.mcp read "napistu://codebase/summary"`
 
-For production deployment, the remote profile runs automatically on Cloud Run. See the [[CI/CD documentation](https://claude.ai/chat/link-to-pipeline-docs)](link-to-pipeline-docs) for deployment details.
+The component-based architecture makes it easy to:
+- **Debug individual components** - Each has isolated state and initialization
+- **Test partial functionality** - Servers can run with some components failed
+- **Monitor component health** - Detailed status information for each component
+- **Develop incrementally** - Add new components following the established pattern
+
+For production deployment, the remote profile runs automatically on Cloud Run. See the [[[CI/CD documentation](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)] for deployment details.

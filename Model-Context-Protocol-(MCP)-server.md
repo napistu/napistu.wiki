@@ -34,10 +34,10 @@ A FastMCP server or client can then be created using the `napistu.mcp` CLI. Here
 python -m napistu.mcp server full
 
 # Quick health check on local development server (in another terminal)
-python -m napistu.mcp health --url http://127.0.0.1:8765
+python -m napistu.mcp health --local
 
 # Quick health check on the remote docs server
-python -m napistu.mcp health --url https://napistu-mcp-server-844820030839.us-west1.run.app
+python -m napistu.mcp health --production
 ```
 
 ## Components
@@ -159,14 +159,17 @@ Napistu provides a comprehensive CLI for managing MCP servers and clients throug
 Start MCP servers with different configurations:
 
 ```bash
-# Start server with custom profile and settings
-python -m napistu.mcp server start --profile full --host 127.0.0.1 --port 8765
+# Start server with preset configurations
+python -m napistu.mcp server start --profile remote --local
 
 # Start local development server (execution components only)
 python -m napistu.mcp server local
 
 # Start full development server (all components)
 python -m napistu.mcp server full
+
+# Custom manual configuration (requires all parameters)
+python -m napistu.mcp server start --profile full --host 127.0.0.1 --port 8765 --server-name my-server
 ```
 
 ### Client Commands
@@ -174,23 +177,23 @@ python -m napistu.mcp server full
 Test and interact with running MCP servers:
 
 ```bash
-# Quick health check (local)
-python -m napistu.mcp health --url http://127.0.0.1:8765
-
-# Quick health check (live Cloud Run server)
-python -m napistu.mcp health --url https://napistu-mcp-server-844820030839.us-west1.run.app
+# Quick health checks with presets
+python -m napistu.mcp health --local
+python -m napistu.mcp health --production
 
 # List all available resources
-python -m napistu.mcp resources --url http://127.0.0.1:8765
+python -m napistu.mcp resources --local
+python -m napistu.mcp resources --production
 
 # Read a specific resource
-python -m napistu.mcp read "napistu://health" --url http://127.0.0.1:8765
+python -m napistu.mcp read "napistu://health" --local
+python -m napistu.mcp read "napistu://codebase/summary" --production
 
 # Read and save resource to file
-python -m napistu.mcp read "napistu://codebase/summary" --output codebase.txt
+python -m napistu.mcp read "napistu://codebase/summary" --production --output codebase.txt
 
-# Compare local and remote servers
-python -m napistu.mcp compare --local-url http://127.0.0.1:8765 --remote-url https://napistu-mcp-server-844820030839.us-west1.run.app
+# Compare local and production servers
+python -m napistu.mcp compare
 ```
 
 ### Available Resources
@@ -210,18 +213,22 @@ For programmatic access, Napistu provides client functions in `napistu.mcp.clien
 
 ```python
 from napistu.mcp.client import check_server_health, list_server_resources, read_server_resource
+from napistu.mcp.config import local_client_config, production_client_config
 
-# Health check (live server)
-health = await check_server_health("https://napistu-mcp-server-844820030839.us-west1.run.app")
+# Health check (production server)
+config = production_client_config()
+health = await check_server_health(config)
 print(f"Server status: {health['status']}")
 
 # List resources
-resources = await list_server_resources("http://127.0.0.1:8765")
+config = local_client_config()
+resources = await list_server_resources(config)
 for resource in resources:
     print(f"Available: {resource.uri}")
 
 # Read specific resource  
-content = await read_server_resource("napistu://health", "http://127.0.0.1:8765")
+config = local_client_config()
+content = await read_server_resource("napistu://health", config)
 ```
 
 ## Health Monitoring
@@ -284,37 +291,31 @@ The production server runs on Google Cloud Run and is automatically deployed via
 
 ```bash
 # Local server
-python -m napistu.mcp health --url http://127.0.0.1:8765
+python -m napistu.mcp health --local
 
-# Live Cloud Run server
-python -m napistu.mcp health --url https://napistu-mcp-server-844820030839.us-west1.run.app
+# Production server
+python -m napistu.mcp health --production
 ```
 
 **Component initialization errors**: Check server logs during startup. Component initialization happens asynchronously and errors are logged with specific component names. Use the health endpoint to see detailed component status:
 
 ```bash
-python -m napistu.mcp read "napistu://health" --url http://127.0.0.1:8765
+python -m napistu.mcp read "napistu://health" --local
 ```
 
 **Resource not found**: Use the resources command to see available endpoints:
 
 ```bash
-python -m napistu.mcp resources --url https://napistu-mcp-server-844820030839.us-west1.run.app
+python -m napistu.mcp resources --production
 ```
 
 ### Development Workflow
 
 For local development and debugging:
 
-1. Start a full server: `python -m napistu.mcp server full`
-2. Check health: `python -m napistu.mcp health`
-3. List available resources: `python -m napistu.mcp resources`
-4. Test specific functionality: `python -m napistu.mcp read "napistu://codebase/summary"`
-
-The component-based architecture makes it easy to:
-- **Debug individual components** - Each has isolated state and initialization
-- **Test partial functionality** - Servers can run with some components failed
-- **Monitor component health** - Detailed status information for each component
-- **Develop incrementally** - Add new components following the established pattern
+1. Start a full server: python -m napistu.mcp server full
+2. Check health: python -m napistu.mcp health --local
+3. List available resources: python -m napistu.mcp resources --local
+4. Test specific functionality: python -m napistu.mcp read "napistu://codebase/summary" --local
 
 For production deployment, the remote profile runs automatically on Cloud Run. See the [[[CI/CD documentation](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)] for deployment details.

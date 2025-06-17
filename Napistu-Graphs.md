@@ -1,13 +1,13 @@
-SBML_dfs encode the underlying components and interactions in a molecular pathway but since they are relational database they are a poor data structure for exploring connections between molecules which participate in different reactions. Molecules (genes, proteins, small molecules, drugs) may be "nearby" each other by virtue of their interaction with similar molecules but this proximity is obscured without proper approaches to survey the web of molecular interactions. The key to efficiently exploring relations on this web is treating pathways as graphical networks. In CPR, we do this by first translating a `sbml_dfs` object into a `cpr_graph` which is really just an `igraph` network with some required edge and vertex attributes.
+SBML_dfs encode the underlying components and interactions in a molecular pathway but since they are relational database they are a poor data structure for exploring connections between molecules which participate in different reactions. Molecules (genes, proteins, small molecules, drugs) may be "nearby" each other by virtue of their interaction with similar molecules but this proximity is obscured without proper approaches to survey the web of molecular interactions. The key to efficiently exploring relations on this web is treating pathways as graphical networks. In CPR, we do this by first translating a `sbml_dfs` object into a `napistu_graph` which is really just an `igraph` network with some required edge and vertex attributes.
 
-[Exploring Molecular Relationships as Networks](https://github.com/napistu/napistu/wiki/Exploring-Molecular-Relationships-as-Networks) provides an overview for how a `cpr_graph` can be used within Napistu. Here, we will focus on the process of translating an `sbml_dfs` object into a `cpr_graph`.
+[Exploring Molecular Relationships as Networks](https://github.com/napistu/napistu/wiki/Exploring-Molecular-Relationships-as-Networks) provides an overview for how a `napistu_graph` can be used within Napistu. Here, we will focus on the process of translating an `sbml_dfs` object into a `napistu_graph`.
 
-## Creating a CPR Graph
+## Creating a Napistu Graph
 
-An sbml_dfs object can be translated into a cpr_graph using `network.process_cpr_graph`:
+An sbml_dfs object can be translated into a napistu_graph using `network.process_napistu_graph`:
 
 ```python
-network.process_cpr_graph(
+network.process_napistu_graph(
     sbml_dfs: sbml.SBML_dfs,
     reaction_graph_attrs: dict = dict(),
     directed: bool = True,
@@ -22,7 +22,7 @@ This function primarily carries out two steps:
 1. It first calls `network.igraph_network` to define the edges (links as reaction species) interconnecting vertices (compartmentalized species and reactions), and then turns variables from the `sbml_dfs` object as attributes of igraph vertices and edges.
 
 ```python
-cpr_graph = network.igraph_network(
+napistu_graph = network.igraph_network(
     sbml_dfs,
     reaction_graph_attrs,
     directed=directed,
@@ -34,7 +34,7 @@ cpr_graph = network.igraph_network(
 
 ```python
 weighted_cpr_graph = network.add_graph_weights(
-    cpr_graph=cpr_graph,
+    napistu_graph=napistu_graph,
     reaction_attrs=reaction_attrs,
     weighting_strategy=weighting_strategy
 )

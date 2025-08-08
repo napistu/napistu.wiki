@@ -69,7 +69,45 @@ Its helpful to also call out that their are essentially two separate conventions
 
 - **Interaction** reactions: these reactions always involve exactly two molecular species and can capture protein-protein, genetic, or any other form of undirected interaction.
 
-<img src="https://github.com/user-attachments/assets/587c1395-a795-481f-98e9-a97b85fdee75" width="300">
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {'primaryColor':'#4a4a4a', 'primaryTextColor':'#ffffff', 'primaryBorderColor':'#4a4a4a'}}}%%
+graph LR
+    %% Left: Reactant
+    A1[Reactant]
+    
+    %% Center: Reaction
+    B1[Reaction]
+    
+    %% Right: Products
+    C1[Product]
+    C2[Modified]
+    
+    %% Top regulatory elements in a subgraph
+    subgraph "Regulatory Elements"
+        T1[Catalyst]
+        T2[Inhibitor]
+        T3[Modifier]
+        T4[Stimulator]
+    end
+    
+    %% Bottom: Interactor pair
+    D1[Interactor]
+    D2[Interactor]
+    
+    %% Main flow: left to right
+    A1 --> B1
+    B1 --> C1
+    B1 --> C2
+    
+    %% Regulatory elements pointing to reaction
+    T1 --> B1
+    T2 --> B1
+    T3 --> B1
+    T4 --> B1
+    
+    %% Interactor-Interactor connection (undirected)
+    D1 <--> D2
+```
 
 While, mechanistic reaction's translation into a graph depends on the exact `graph_type`, interactions are always translated into edges in the same way - two molecules (e.g., M1 and M2) are directly linked (without including a reaction vertex). For an undirected graph, a single edge is created (M1 - M2), while a directed graph encodes interactions with two edges one pointing from M1 -> M2 and another pointing from M2 -> M1. (The reason we drop the reaction vertex for interactions is because it greatly shrinks the number of vertices in a final graph thereby both improving the legibility of visualizations and speeding up network-based search and layout methods.)
 

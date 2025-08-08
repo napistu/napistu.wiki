@@ -79,7 +79,43 @@ We generally treat genome-scale metabolic models as bipartite graphs where metab
 
 We can translate a reaction specification into a bipartite graph by creating edges between reaction species and reactions as follows: 
 
-<img src="https://github.com/user-attachments/assets/3978d27d-73e4-4b5b-b593-0020b51a1835" width="300">
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {'primaryColor':'#4a4a4a', 'primaryTextColor':'#ffffff', 'primaryBorderColor':'#4a4a4a'}}}%%
+graph LR
+    %% Layer 1: Input roles
+    A1[Catalyst]
+    A2[Inhibitor]
+    A3[Interactor]
+    A4[Modifier]
+    A5[Reactant]
+    A6[Stimulator]
+    
+    %% Layer 2: Reaction
+    B1[Reaction]
+    
+    %% Layer 3: Output roles
+    C1[Modified]
+    C2[Product]
+    
+    %% Layer 4: Interactor-Interactor connections
+    D1[Interactor]
+    D2[Interactor]
+    
+    %% Full connections from Layer 1 to Layer 2
+    A1 --> B1
+    A2 --> B1
+    A3 --> B1
+    A4 --> B1
+    A5 --> B1
+    A6 --> B1
+    
+    %% Full connections from Layer 2 to Layer 3
+    B1 --> C1
+    B1 --> C2
+    
+    %% Interactor-Interactor connection (undirected)
+    D1 <--> D2
+```
 
 #### Hierarchical Networks
 
@@ -89,13 +125,107 @@ The idea behind hierarchical networks is that there are some roles in a reaction
 
 One problem with the `bipartite` graph described above is that activator, inhibitors, enzymes (i.e., catalysts), and substrates are all upstream of reactions but they are otherwise unconnected from each other. If we were using a directed network there would be no connection between an allosteric activator and the enzyme that it activates. The regulatory network addresses this failure of the bipartite network by regulators above catalysts and catalysts above substrates. If there are multiple molecules at a given level then they are the daughters of all of the molecules a level above them in the hierarchy, and the mothers of those a level below them in the hierarchy. If some levels in the hierarchy are missing (e.g., if there is no substrates) then that level of the hierarchy is excluded and connections are made between adjacent layers which are defined for the reaction.
 
-<img src="https://github.com/user-attachments/assets/2574eca5-21f6-4639-bdb3-71cb594e4293" width="300">
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {'primaryColor':'#4a4a4a', 'primaryTextColor':'#ffffff', 'primaryBorderColor':'#4a4a4a'}}}%%
+graph LR
+    %% Layer 1: Regulatory elements
+    A1[Inhibitor]
+    A2[Modifier]
+    A3[Stimulator]
+    
+    %% Layer 2: Reactants and Interactors
+    B1[Interactor]
+    B2[Reactant]
+    
+    %% Layer 3: Catalysts
+    C1[Catalyst]
+    
+    %% Layer 4: Reaction
+    D1[Reaction]
+    
+    %% Layer 5: Products
+    E1[Modified]
+    E2[Product]
+    
+    %% Layer 6: Interactor-Interactor connections
+    F1[Interactor]
+    F2[Interactor]
+    
+    %% Full connections from Layer 1 to Layer 2
+    A1 --> B1
+    A1 --> B2
+    A2 --> B1
+    A2 --> B2
+    A3 --> B1
+    A3 --> B2
+    
+    %% Full connections from Layer 2 to Layer 3
+    B1 --> C1
+    B2 --> C1
+    
+    %% Full connections from Layer 3 to Layer 4
+    C1 --> D1
+    
+    %% Full connections from Layer 4 to Layer 5
+    D1 --> E1
+    D1 --> E2
+    
+    %% Interactor-Interactor connection (undirected)
+    F1 <--> F2
+```
 
 ##### Surrogate
 
 The surrogate layout is very similar to the hierarchical layout but substrates swapped with catalysts in the network layout. This doesn't make sense from a regulatory perspective; substrates are not modifying their enzyme. But, from a network layout perspective it may make sense.
 
-<img src="https://github.com/user-attachments/assets/3455ffbe-157c-496b-aca8-5f90719363f7" width="300">
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {'primaryColor':'#4a4a4a', 'primaryTextColor':'#ffffff', 'primaryBorderColor':'#4a4a4a'}}}%%
+graph LR
+    %% Layer 1: Regulatory elements
+    A1[Inhibitor]
+    A2[Modifier]
+    A3[Stimulator]
+    
+    %% Layer 2: Reactants and Interactors
+    B1[Interactor]
+    B2[Reactant]
+    
+    %% Layer 3: Catalysts
+    C1[Catalyst]
+    
+    %% Layer 4: Reaction
+    D1[Reaction]
+    
+    %% Layer 5: Products
+    E1[Modified]
+    E2[Product]
+    
+    %% Layer 6: Interactor-Interactor connections
+    F1[Interactor]
+    F2[Interactor]
+    
+    %% Full connections from Layer 1 to Layer 2
+    A1 --> B1
+    A1 --> B2
+    A2 --> B1
+    A2 --> B2
+    A3 --> B1
+    A3 --> B2
+    
+    %% Full connections from Layer 2 to Layer 3
+    B1 --> C1
+    B2 --> C1
+    
+    %% Full connections from Layer 3 to Layer 4
+    C1 --> D1
+    
+    %% Full connections from Layer 4 to Layer 5
+    D1 --> E1
+    D1 --> E2
+    
+    %% Interactor-Interactor connection (undirected)
+    F1 <--> F2
+```
 
 ## Adding quantitative information
 

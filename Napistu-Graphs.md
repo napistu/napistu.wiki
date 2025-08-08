@@ -70,7 +70,7 @@ Its helpful to also call out that their are essentially two separate conventions
 - **Interaction** reactions: these reactions always involve exactly two molecular species and can capture protein-protein, genetic, or any other form of undirected interaction.
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'primaryColor':'#4a4a4a', 'primaryTextColor':'#ffffff', 'primaryBorderColor':'#4a4a4a'}}}%%
+%%{init: {'theme':'base', 'themeVariables': {'primaryColor':'#4a4a4a', 'primaryTextColor':'#ffffff', 'primaryBorderColor':'#4a4a4a', 'clusterBkg':'#e0e0e0', 'clusterBorder':'#999999'}}}%%
 graph LR
     %% Left: Reactant
     A1[Reactant]
@@ -83,7 +83,7 @@ graph LR
     C2[Modified]
     
     %% Top regulatory elements in a subgraph
-    subgraph "Regulatory Elements"
+    subgraph "Regulators"
         T1[Catalyst]
         T2[Inhibitor]
         T3[Modifier]

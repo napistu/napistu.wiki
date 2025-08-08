@@ -133,12 +133,12 @@ graph LR
     A2[Modifier]
     A3[Stimulator]
     
-    %% Layer 2: Reactants and Interactors
-    B1[Interactor]
-    B2[Reactant]
+    %% Layer 2: Catalysts
+    B1[Catalyst]
     
-    %% Layer 3: Catalysts
-    C1[Catalyst]
+    %% Layer 3: Reactants and Interactors
+    C1[Interactor]
+    C2[Reactant]
     
     %% Layer 4: Reaction
     D1[Reaction]
@@ -153,19 +153,17 @@ graph LR
     
     %% Full connections from Layer 1 to Layer 2
     A1 --> B1
-    A1 --> B2
     A2 --> B1
-    A2 --> B2
     A3 --> B1
-    A3 --> B2
     
     %% Full connections from Layer 2 to Layer 3
     B1 --> C1
-    B2 --> C1
+    B1 --> C2
     
     %% Full connections from Layer 3 to Layer 4
     C1 --> D1
-    
+    C2 --> D1
+
     %% Full connections from Layer 4 to Layer 5
     D1 --> E1
     D1 --> E2

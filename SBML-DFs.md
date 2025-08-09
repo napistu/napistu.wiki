@@ -26,7 +26,7 @@ The core SBML data representation involves five tables linked by with primary ke
 - **Species Data**: An optional dictionary containing a set of tables with molecular species-specific quantitative attributes.
 - **Reactions Data**: An optional dictionary containing a set of tables with reaction-specific quantitative attributes.
 
-<img width="2138" height="1748" alt="SBML DFS ER diagram" src="https://github.com/user-attachments/assets/44708905-8e45-4b3b-8071-c7896ae54f3b" />
+<img alt="SBML DFS ER diagram" src="https://github.com/user-attachments/assets/44708905-8e45-4b3b-8071-c7896ae54f3b" />
 
 ### Identifiers
 

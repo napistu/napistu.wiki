@@ -27,7 +27,7 @@ Because Reactome is focused on capturing our understanding of human cellular phy
 - Supports output directory caching for large downloads
 - Can operate in strict mode (throws exceptions on errors) or permissive mode (warnings only)
 
-### GEMs (Genome-scale metabolic models)
+### GEMs (genome-scale metabolic models)
 
 **Overview:** Genome-scale metabolic models (GEMs) are mathematical representations of an organism's complete metabolic network, reconstructed from genomic, biochemical, and physiological data. These models capture the stoichiometric relationships between metabolites and the enzymatic reactions that interconvert them.
 
@@ -128,11 +128,11 @@ Because Reactome is focused on capturing our understanding of human cellular phy
 
 ### IDEA (yeast TF -> target)
 
-**Overview:** IDEA (Induction Dynamics Expression Atlas) provides kinetic information about transcriptional regulation in yeast (Saccharomyces cerevisiae). It includes experimentally-derived kinetic parameters for transcription factor-target gene relationships. This database was published in [Hackett et al. 2020](https://www.embopress.org/doi/full/10.15252/msb.20199174).
+**Overview:** IDEA (Induction Dynamics Expression Atlas) provides kinetic information about transcriptional regulation in yeast (*Saccharomyces cerevisiae*). It includes experimentally-derived kinetic parameters for transcription factor-target gene relationships. This database was published in [Hackett et al. 2020](https://www.embopress.org/doi/full/10.15252/msb.20199174).
 
 **Formats used in Napistu:** IDEA provides kinetic data in structured formats that include transcription factor-target relationships along with kinetic parameters.
 
-**Supported species:** Saccharomyces cerevisiae (budding yeast) only.
+**Supported species:** *Saccharomyces cerevisiae* (budding yeast) only.
 
 **Update frequency:** This database will not be updated as it represents a completed research dataset.
 

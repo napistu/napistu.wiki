@@ -73,7 +73,55 @@ Since systematic identifiers are particularly important for our purposes of aggr
 
 ### Other sources
 
-TO DO: From edgelists
+### From Edgelists
+
+SBML_dfs objects can be created directly from interaction edgelists using the `sbml_dfs_from_edgelist()` function, which provides a user-friendly interface for converting simple interaction datasets into the full SBML_dfs format. As the name suggests, this approach is designed for pairwise interactions with two participants, such as protein-protein interactions, kinase-target relationships, or transcription factor-gene regulation.
+
+#### Basic Usage
+
+```python
+from napistu.sbml_dfs_core import sbml_dfs_from_edgelist
+
+sbml_dfs = sbml_dfs_from_edgelist(
+    interaction_edgelist=interaction_df,
+    species_df=species_df,
+    compartments_df=compartments_df
+)
+```
+
+#### Required Input Formats
+
+**Interaction Edgelist:** Contains molecular interactions with required columns:
+- `upstream_name`, `downstream_name`: Species names (must match `s_name` in species_df)
+- `r_name`: Reaction/interaction name
+- Optional: `upstream_compartment`, `downstream_compartment`, `sbo_term_upstream`, `r_isreversible`, `r_Identifiers`
+
+**Species Table:** Defines molecular species:
+- `s_name`: Species name
+- `s_Identifiers`: Identifier objects for systematic identifiers
+
+**Compartments Table:** Defines cellular compartments:
+- `c_name`: Compartment name (must match compartment columns in edgelist)
+- `c_Identifiers`: Optional identifier objects
+
+#### Default Values
+
+The function provides sensible defaults for missing interaction columns:
+- Compartments default to `'cellular_component'`
+- SBO terms default to `'modifier'` (upstream) and `'modified'` (downstream)
+- Stoichiometry defaults to `0` (regulatory interactions)
+- Reactions default to irreversible (`False`)
+
+Custom defaults can be provided via the `interaction_edgelist_defaults` parameter.
+
+#### Key Features
+
+- **Systematic Identifiers:** Include Identifier objects in species and compartment tables for cross-referencing
+- **Data Preservation:** Use `keep_species_data` and `keep_reactions_data` to preserve additional columns as species_data/reactions_data
+- **SBO Terms:** Use string names like `'modifier'`, `'substrate'`, `'product'`, `'catalyst'`, `'stimulator'`, `'inhibitor'`
+- **Validation:** Automatic validation and error checking of the resulting SBML_dfs structure
+
+This approach handles all the complex table relationships automatically while providing a much simpler interface than manually constructing SBML_dfs tables.
 
 ## FAQ
 

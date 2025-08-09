@@ -1,6 +1,6 @@
 # Data Sources
 
-This page summarizes the existing data sources which are supported by Napistu with downloaders and approaches for formatting inputs as SBML_dfs. For each data source we'll provide:
+This page summarizes the existing data sources which are supported by Napistu with downloaders and approaches for formatting inputs as [SBML_dfs](https://github.com/napistu/napistu/wiki/SBML-DFs). For each data source we'll provide:
 - an overview of the database
 - a summary of its formats and how the format(s) are used in Napistu
 - which species are directly supported (without orthologue matching)

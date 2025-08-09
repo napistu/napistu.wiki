@@ -51,7 +51,7 @@ TO DO: flesh out source merging either here or in consensus model section
 
 SBML DFs can either be created directly by parsing a .sbml file or they can be created from a set of relational tables.
 
-### From .sbml
+### From an sbml file
 
 The default method for initializing an SBML_dfs object is using a SBML object (https://github.com/napistu/napistu/wiki/SBML) which is just a path to the sbml plus some additional validation.
 
@@ -70,10 +70,7 @@ Since systematic identifiers are particularly important for our purposes of aggr
 
 .sbml models generally define molecules acting at the level of _compartmentalized species_ while _species_ themselves are not directly defined. We identify the distinct species by merging them based on shared identifying identifiers (based on bioqualifier (BQB)) using the `reduce_to_consensus_ids`. This network-based approach is one of the key algorithms underlying our approach to merge pathways into a consensus.
 
-
-### Other sources
-
-### From Edgelists
+### From an edgelist
 
 SBML_dfs objects can be created directly from interaction edgelists using the `sbml_dfs_from_edgelist()` function, which provides a user-friendly interface for converting simple interaction datasets into the full SBML_dfs format. As the name suggests, this approach is designed for pairwise interactions with two participants, such as protein-protein interactions, kinase-target relationships, or transcription factor-gene regulation.
 

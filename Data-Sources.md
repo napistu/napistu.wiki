@@ -128,7 +128,7 @@ Because Reactome is focused on capturing our understanding of human cellular phy
 
 ### IDEA (yeast TF -> target)
 
-**Overview:** IDEA (Induction Dynamics Expression Atlas) provides kinetic information about transcriptional regulation in yeast (Saccharomyces cerevisiae). It includes experimentally-derived kinetic parameters for transcription factor-target gene relationships. This database was published in Hackett et al. 2020, Molecular Systems Biology.
+**Overview:** IDEA (Induction Dynamics Expression Atlas) provides kinetic information about transcriptional regulation in yeast (Saccharomyces cerevisiae). It includes experimentally-derived kinetic parameters for transcription factor-target gene relationships. This database was published in [Hackett et al. 2020](https://www.embopress.org/doi/full/10.15252/msb.20199174).
 
 **Formats used in Napistu:** IDEA provides kinetic data in structured formats that include transcription factor-target relationships along with kinetic parameters.
 

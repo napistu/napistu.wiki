@@ -4,8 +4,8 @@ SBML DFs are an in-memory relational database inspired by the [SBML data model](
     - Different types of SBMLs encode the model, especially systematic identifiers, in different ways.
     - Include non-SBML molecular interactions which are frequently included as a simple edgelist rather than as a .sbml (e.g., by STRING).
 - We're data scientists! As data scientists we <3 tables! Working with the languages (python & R), packages (pandas) and approaches (joins) which are central to our data-modality agnostic world view helps with our efficiency as scientific developers.
-- CPR is optimized for getting to the **best** answer over using **fast** heuristics. Many of the operations in CPR involve the entire pathway database and inferences which boil down to massive join operations. These are efficiently handled by tables and could be scaled even further if we ended up performing these inferences in something like bigQuery.
-- Network-based operations can be applied by translating the SBML DFs pathway representation into a CPR Graph (which is essentially just an _igraph_ object).
+- Napistu is optimized for getting to the **best** answer over using **fast** heuristics. Many of the operations in Napistu involve the entire pathway database and inferences which boil down to massive join operations. These are efficiently handled by tables and could be scaled even further if we ended up performing these inferences in something like bigQuery.
+- Network-based operations can be applied by translating the SBML DFs pathway representation into a Napistu Graph (which is essentially just an _igraph_ object).
 
 ## SBML DFs' Structure
 
@@ -56,7 +56,7 @@ SBML DFs can either be created directly by parsing a .sbml file or they can be c
 The default method for initializing an SBML_dfs object is using a SBML object (https://github.com/napistu/napistu/wiki/SBML) which is just a path to the sbml plus some additional validation.
 
 ```python
-from cpr import sbml
+from napistu.ingestion import sbml
 
 sbml_model = sbml.SBML(SBML_PATH)
 sbml_dfs = sbml.SBML_dfs(sbml_model)
@@ -124,7 +124,7 @@ This approach handles all the complex table relationships automatically while pr
 
 *Why do we care about compartmentalization?*
 
-CPR aims to stay true to the mechanisms underlying cellular physiology by appropriately representing cells' molecular players and their interactions. If we have done this then links on the network should represent viable regulatory routes. For example, we could compose edges A -> B, B -> C, and C -> D into a mechanism by which A could regulate D. 
+Napistu aims to stay true to the mechanisms underlying cellular physiology by appropriately representing cells' molecular players and their interactions. If we have done this then links on the network should represent viable regulatory routes. For example, we could compose edges A -> B, B -> C, and C -> D into a mechanism by which A could regulate D. 
 
 This logic breaks down though when the interactions A -> B, B -> C, and C -> D all exist but not in the same location due to differences localization (either sub-cellular or due to tissue/cell-type specific expression).
 

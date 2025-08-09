@@ -23,8 +23,11 @@ Reactome's results are shared in multiple formats with the major data sources be
 
 ## IntAct (protein-protein interactions)
 
+
+## Omnipath
+
 # Species-Specific
 
-## TRRUST (human TF -> target)
+## TRRUST (human TF -> target) [largely superceded by omnipath]
 
 ## IDEA (yeast TF -> target)

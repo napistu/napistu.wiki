@@ -12,7 +12,7 @@ Data Structures:
 - [SBML DFs](https://github.com/napistu/napistu/wiki/SBML-DFs)
     - [Identifiers](https://github.com/napistu/napistu/wiki/SBML-DFs#identifiers)
     - [Sources](https://github.com/napistu/napistu/wiki/SBML-DFs#sources)
-- [CPR Graphs](https://github.com/napistu/napistu/wiki/CPR-Graphs)
+- [Napistu Graphs](https://github.com/napistu/napistu/wiki/Napistu-Graphs)
 
 Algorithms:
 

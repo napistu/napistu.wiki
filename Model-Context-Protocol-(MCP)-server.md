@@ -199,6 +199,9 @@ python -m napistu.mcp read "napistu://codebase/summary" --production --output co
 
 # Compare local and production servers
 python -m napistu.mcp compare
+
+# Semantic search
+python -m napistu.mcp search documentation "How can i merge systematic identifiers?" --show-scores --local
 ```
 
 ### Available Resources
@@ -217,7 +220,7 @@ The MCP server exposes several resources depending on enabled components:
 For programmatic access, Napistu provides client functions in `napistu.mcp.client`:
 
 ```python
-from napistu.mcp.client import check_server_health, list_server_resources, read_server_resource
+from napistu.mcp.client import check_server_health, list_server_resources, read_server_resource, call_server_tool, search_component
 from napistu.mcp.config import local_client_config, production_client_config
 
 # Health check (production server)
@@ -235,8 +238,15 @@ for resource in resources:
 config = local_client_config()
 content = await read_server_resource("napistu://health", config)
 
-# Search resources using retrieval augmented generation (RAG)
-python -m napistu.mcp search documentation "how can i look for related genes" --local --show-scores
+# Search using the unified component interface
+result = await search_component("codebase", "SBML_dfs validation methods", config=config)
+
+# Call any MCP tool directly  
+result = await call_server_tool(
+    "search_documentation",
+    {"query": "what does Napistu mean?", "search_type": "semantic"},
+    config
+)
 ```
 
 ## Health Monitoring

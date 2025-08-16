@@ -229,6 +229,9 @@ for resource in resources:
 # Read specific resource  
 config = local_client_config()
 content = await read_server_resource("napistu://health", config)
+
+# Search resources using retrieval augmented generation (RAG)
+python -m napistu.mcp search documentation "how can i look for related genes" --local --show-scores
 ```
 
 ## Health Monitoring

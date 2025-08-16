@@ -269,7 +269,6 @@ python -m napistu.mcp read "napistu://health" --local
 ```
 
 ```json
-Reading resource napistu://health from: http://127.0.0.1:8765/mcp
 {
   "status": "healthy",
   "components": {

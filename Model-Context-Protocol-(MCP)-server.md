@@ -57,6 +57,11 @@ Napistu MCP server functionality is divided into multiple components which can b
 
 **health** provides server monitoring and diagnostics capabilities. This component is always enabled and monitors the status of all other components. It exposes a `napistu://health` resource that returns JSON with overall server status, individual component health, timestamp, and version information. The health component initializes last and performs status checks on all enabled components to ensure they loaded properly.
 
+## Semantic Search
+Napistu MCP server includes AI-powered semantic search capabilities using ChromaDB and sentence transformers. This enables natural language queries across documentation, tutorials, and codebase content. All components share a single vector database with separate collections for documentation (wiki pages, READMEs, GitHub issues/PRs), tutorials (Jupyter notebook content), and codebase (API documentation, function signatures, class definitions).
+
+Content is automatically processed for optimal search performance through smart chunking of long documents at markdown headers and paragraph boundaries, individual method embeddings with class context for code documentation, and structured processing that combines issues/PRs titles with bodies. The server supports both semantic search using AI embeddings for natural language queries and exact keyword matching as a fallback, with the ability to search specific collections or across all content.
+
 ## Architecture
 
 The MCP server uses a **component-based architecture** where each component is implemented as a class that encapsulates its state, initialization, and registration logic.

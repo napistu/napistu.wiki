@@ -362,6 +362,8 @@ python -m napistu.mcp read "napistu://health" --local
 python -m napistu.mcp resources --production
 ```
 
+**Poor search results**: Try different phrasings for semantic search, or use exact search for precise keyword matching. Semantic search works best with natural language questions rather than single keywords.
+
 ### Development Workflow
 
 For local development and debugging:

@@ -262,27 +262,63 @@ The server provides comprehensive health monitoring through component state trac
 
 ### Health Details
 
-Each component provides specific health information:
+Each component provides specific health information which we can see with
+
+```bash
+python -m napistu.mcp read "napistu://health" --local
+```
 
 ```json
+Reading resource napistu://health from: http://127.0.0.1:8765/mcp
 {
   "status": "healthy",
-  "timestamp": "2025-01-15T10:30:00Z",
-  "version": "1.2.3",
   "components": {
     "documentation": {
       "status": "healthy",
       "readme_count": 4,
       "wiki_pages": 12,
-      "total_sections": 156
+      "issues_repos": 3,
+      "prs_repos": 3,
+      "total_sections": 22
     },
     "codebase": {
-      "status": "healthy", 
-      "modules_count": 15,
-      "classes_count": 89,
-      "functions_count": 234
+      "status": "healthy",
+      "modules_count": 81,
+      "classes_count": 24,
+      "functions_count": 503,
+      "total_items": 608
+    },
+    "tutorials": {
+      "status": "healthy",
+      "tutorial_count": 8,
+      "tutorial_ids": [
+        "adding_data_to_graphs",
+        "downloading_pathway_data",
+        "creating_a_napistu_graph",
+        "merging_models_into_a_consensus",
+        "r_based_network_visualization",
+        "suggesting_mechanisms_with_networks",
+        "understanding_sbml_dfs",
+        "working_with_genome_scale_networks"
+      ]
+    },
+    "execution": {
+      "status": "initializing",
+      "message": "Component not created"
+    },
+    "semantic_search": {
+      "status": "healthy",
+      "collections": [
+        "documentation",
+        "codebase",
+        "tutorials"
+      ],
+      "total_collections": 3
     }
-  }
+  },
+  "last_check": "2025-08-16T02:44:48.449863",
+  "timestamp": "2025-08-16T02:44:48.449859",
+  "version": "0.5.4"
 }
 ```
 

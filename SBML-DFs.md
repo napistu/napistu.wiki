@@ -16,13 +16,14 @@ The core SBML data representation involves five tables linked by with primary ke
 - **Compartmentalized Species**: One row for each _compartment_ where a _species_ exists.
 - **Reactions**: One row per distinct reaction [defined by reaction species].
 - **Reaction Species**: One row for each _compartmentalized species_ acting in a given _reaction_ with a specific role. The inclusion of roles based on the [SBO  Ontology](https://github.com/EBI-BioModels/SBO) allows a molecule to for instance act as both a product and allosteric inhibitor of a reaction. The roles we are working with (defined in constants.py) are:
-    - substrate: consumed molecules with stoichiometry < 0
-    - products: produced molecules with stoichiometry > 0
-    - catalysts: generally enzymes
-    - modifiers: stimulators or inhibitors
-    - stimulators: i.e., activators
-    - inhibitors: (un/non)competitive inhibitors
-    - interactors: generally used for genetic, protein, and other "undirected" associations between pairs of molecules.
+    - *substrate*: consumed molecules with stoichiometry < 0
+    - *products*: produced molecules with stoichiometry > 0
+    - *catalysts*: generally enzymes
+    - *modifiers*: stimulators or inhibitors
+    - *stimulators*: i.e., activators
+    - *inhibitors*: (un/non)competitive inhibitors
+    - *modified*: qualitative modificaitons of a molecule
+    - *interactors*: generally used for genetic, protein, and other "undirected" associations between pairs of molecules.
 - **Species Data**: An optional dictionary containing a set of tables with molecular species-specific quantitative attributes.
 - **Reactions Data**: An optional dictionary containing a set of tables with reaction-specific quantitative attributes.
 

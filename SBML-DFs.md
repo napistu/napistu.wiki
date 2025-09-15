@@ -9,7 +9,7 @@ SBML DFs are an in-memory relational database inspired by the [SBML data model](
 
 ## SBML DFs' Structure
 
-The core SBML data representation involves five tables linked by with primary key - foreign key relationships.
+The core SBML DFs data representation involves five tables linked by with primary key - foreign key relationships.
 
 - **Compartments**: One row per distinct compartment (e.g., cytosol, nucleoplasm). SBML DFs are agnostic to the nomenclature and resolution at which compartments are defined. This resolution is defined by the upstream models. This resolution is important for comparing models [Schulz et al. 2006](https://pubmed.ncbi.nlm.nih.gov/17503356/). See [why do we care about compartmentalization](https://github.com/napistu/napistu/wiki/SBML-DFs#faq) for a discussion of the value of compartments and when we can ignore them.
 - **Species**: One row per distinct molecular species. As for compartments, SBML DFs are agnostic to what types of molecules/genes/proteins/proteoforms are in a pathway. Many models, e.g., Reactome, will include molecular species which are small molecules (e.g., ATP), a gene locus (e.g., BRCA2 locus), a transcript (e.g., BRCA2 mRNA), a protein (e.g., BRCA2 protein), complexes, and modified proteins, drugs, ...

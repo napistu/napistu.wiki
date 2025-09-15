@@ -22,7 +22,7 @@ The core SBML data representation involves five tables linked by with primary ke
     - *modifiers*: stimulators or inhibitors
     - *stimulators*: i.e., activators
     - *inhibitors*: (un/non)competitive inhibitors
-    - *modified*: qualitative modificaitons of a molecule
+    - *modified*: qualitative modification of a molecule
     - *interactors*: generally used for genetic, protein, and other "undirected" associations between pairs of molecules.
 - **Species Data**: An optional dictionary containing a set of tables with molecular species-specific quantitative attributes.
 - **Reactions Data**: An optional dictionary containing a set of tables with reaction-specific quantitative attributes.

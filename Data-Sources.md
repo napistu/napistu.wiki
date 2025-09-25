@@ -141,3 +141,7 @@ Because Reactome is focused on capturing our understanding of human cellular phy
 - Creates directed regulatory networks
 - Includes kinetic attributes as reactions_data in the resulting SBML_dfs object
 - Specifically designed for yeast transcriptional regulation data
+
+## Reference masterial
+
+- see [Claude](https://claude.ai/public/artifacts/0795d509-acdf-43fc-b836-8347e48783c4) for a breakdown of many of these resources.

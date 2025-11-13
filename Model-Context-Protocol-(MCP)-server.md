@@ -31,13 +31,13 @@ A FastMCP server or client can then be created using the `napistu.mcp` CLI. Here
 
 ```bash
 # Start full development server (all components)
-python -m napistu.mcp server full
+napistu-mcp server full
 
 # Quick health check on local development server (in another terminal)
-python -m napistu.mcp health --local
+napistu-mcp health --local
 
 # Quick health check on the remote docs server
-python -m napistu.mcp health --production
+napistu-mcp health --production
 ```
 
 ## Components
@@ -165,16 +165,16 @@ Start MCP servers with different configurations:
 
 ```bash
 # Start server with preset configurations
-python -m napistu.mcp server start --profile docs --local
+napistu-mcp server start --profile docs --local
 
 # Start local development server (execution components only)
-python -m napistu.mcp server local
+napistu-mcp server local
 
 # Start full development server (all components)
-python -m napistu.mcp server full
+napistu-mcp server full
 
 # Custom manual configuration (requires all parameters)
-python -m napistu.mcp server start --profile full --host 127.0.0.1 --port 8765 --server-name my-server
+napistu-mcp server start --profile full --host 127.0.0.1 --port 8765 --server-name my-server
 ```
 
 ### Client Commands
@@ -183,25 +183,25 @@ Test and interact with running MCP servers:
 
 ```bash
 # Quick health checks with presets
-python -m napistu.mcp health --local
-python -m napistu.mcp health --production
+napistu-mcp health --local
+napistu-mcp health --production
 
 # List all available resources
-python -m napistu.mcp resources --local
-python -m napistu.mcp resources --production
+napistu-mcp resources --local
+napistu-mcp resources --production
 
 # Read a specific resource
-python -m napistu.mcp read "napistu://health" --local
-python -m napistu.mcp read "napistu://codebase/summary" --production
+napistu-mcp read "napistu://health" --local
+napistu-mcp read "napistu://codebase/summary" --production
 
 # Read and save resource to file
-python -m napistu.mcp read "napistu://codebase/summary" --production --output codebase.txt
+napistu-mcp read "napistu://codebase/summary" --production --output codebase.txt
 
 # Compare local and production servers
-python -m napistu.mcp compare
+napistu-mcp compare
 
 # Semantic search
-python -m napistu.mcp search documentation "How can i merge systematic identifiers?" --show-scores --local
+napistu-mcp search documentation "How can i merge systematic identifiers?" --show-scores --local
 ```
 
 ### Available Resources
@@ -344,22 +344,22 @@ The production server runs on Google Cloud Run and is automatically deployed via
 
 ```bash
 # Local server
-python -m napistu.mcp health --local
+napistu-mcp health --local
 
 # Production server
-python -m napistu.mcp health --production
+napistu-mcp health --production
 ```
 
 **Component initialization errors**: Check server logs during startup. Component initialization happens asynchronously and errors are logged with specific component names. Use the health endpoint to see detailed component status:
 
 ```bash
-python -m napistu.mcp read "napistu://health" --local
+napistu-mcp read "napistu://health" --local
 ```
 
 **Resource not found**: Use the resources command to see available endpoints:
 
 ```bash
-python -m napistu.mcp resources --production
+napistu-mcp resources --production
 ```
 
 **Poor search results**: Try different phrasings for semantic search, or use exact search for precise keyword matching. Semantic search works best with natural language questions rather than single keywords.
@@ -368,9 +368,9 @@ python -m napistu.mcp resources --production
 
 For local development and debugging:
 
-1. Start a full server: python -m napistu.mcp server full
-2. Check health: python -m napistu.mcp health --local
-3. List available resources: python -m napistu.mcp resources --local
-4. Test specific functionality: python -m napistu.mcp read "napistu://codebase/summary" --local
+1. Start a full server: napistu-mcp server full
+2. Check health: napistu-mcp health --local
+3. List available resources: napistu-mcp resources --local
+4. Test specific functionality: napistu-mcp read "napistu://codebase/summary" --local
 
 For production deployment, the docs profile runs automatically on Cloud Run. See the [[[CI/CD documentation](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py#5-deploy-workflow-deployyml--new)] for deployment details.

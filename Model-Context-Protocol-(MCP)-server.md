@@ -157,7 +157,7 @@ Each component has a separate utility library (e.g., codebase_utils.py) which co
 
 ## Command Line Interface
 
-Napistu provides a comprehensive CLI for managing MCP servers and clients through the `python -m napistu.mcp` command.
+Napistu provides a comprehensive CLI for managing MCP servers and clients through the `napistu-mcp` command.
 
 ### Server Commands
 
@@ -265,7 +265,7 @@ The server provides comprehensive health monitoring through component state trac
 Each component provides specific health information which we can see with
 
 ```bash
-python -m napistu.mcp read "napistu://health" --local
+napistu-mcp read "napistu://health" --local
 ```
 
 ```json

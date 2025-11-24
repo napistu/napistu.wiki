@@ -32,7 +32,7 @@ Here we'll describe some of the core data structures used in Napistu and highlig
     - Network propagation
     - [Precomputed Distances](https://github.com/napistu/napistu/wiki/Pre%E2%80%90computed-distances)
 
-For Napistu developers:
+## For Napistu developers:
 
 - [MCP server overview](https://github.com/napistu/napistu/wiki/Model-Context-Protocol-(MCP)-server)
 - [GitHub Actions - `napistu-py`](https://github.com/napistu/napistu/wiki/GitHub-Actions-napistu%E2%80%90py)

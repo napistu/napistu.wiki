@@ -406,19 +406,3 @@ experiment = prepare_experiment(config)
 trainer = fit_model(experiment)
 # PyTorch Lightning handles distributed training, logging, checkpointing
 ```
-
-## Napistu-Torch CLI
-
-### Train
-
-
-### Test
-
-
-### Publish
-
-```bash
-napistu-torch publish ~/Desktop/Experiments/relation_prediction/relation_prediction_dotprod_v1 seanhacks/relation_prediction_dotprod_v1 --overwrite
-```
-
-### Template

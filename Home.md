@@ -20,6 +20,7 @@ Here we'll describe some of the core data structures used in Napistu and highlig
 ### Napistu-Torch
 
 - [Overview](https://github.com/napistu/napistu/wiki/Napistu-Torch)
+- [`ExperimentConfig`](https://github.com/napistu/napistu/wiki/ExperimentConfig)
 - [CLI](https://github.com/napistu/napistu/wiki/Napistu%E2%80%90Torch-CLI)
 
 

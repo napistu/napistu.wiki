@@ -1,5 +1,3 @@
-# Napistu-Torch CLI
-
 Command-line interface for training, evaluating, and publishing graph neural network models on biological pathway networks.
 
 ---

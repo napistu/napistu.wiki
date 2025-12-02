@@ -8,12 +8,12 @@ Here we'll describe some of the core data structures used in Napistu and highlig
 
 ## Data Structures
 
-- [SBML](https://github.com/napistu/napistu/wiki/SBML)
-- [SBML DFs](https://github.com/napistu/napistu/wiki/SBML-DFs)
+- [`SBML`](https://github.com/napistu/napistu/wiki/SBML)
+- [`SBML_dfs`](https://github.com/napistu/napistu/wiki/SBML-DFs)
     - [Identifiers](https://github.com/napistu/napistu/wiki/SBML-DFs#identifiers)
     - [Sources](https://github.com/napistu/napistu/wiki/SBML-DFs#sources)
-- [Napistu Graphs](https://github.com/napistu/napistu/wiki/Napistu-Graphs)
-- [NapistuData (Napistu-Torch)](https://github.com/napistu/napistu/wiki/Napistu-Torch#napistudata)
+- [`NapistuGraph`](https://github.com/napistu/napistu/wiki/Napistu-Graphs)
+- [`NapistuData` (Napistu-Torch)](https://github.com/napistu/napistu/wiki/Napistu-Torch#napistudata)
 
 ## Repo Documentation
 

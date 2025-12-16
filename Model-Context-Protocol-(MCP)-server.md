@@ -255,10 +255,10 @@ To support the [napistu.com](napistu.com) chatbot, the MCP server can expose cha
 
 ```bash
 # for usage
-curl https://napistu-mcp-server-844820030839.us-west1.run.app/api/stats
+curl <<SERVER>/api/stats
 
 # for health
-curl https://napistu-mcp-server-844820030839.us-west1.run.app/api/health
+curl <<SERVER>/api/health
 
 # for chat
 curl -X POST <<SERVER>/api/chat \

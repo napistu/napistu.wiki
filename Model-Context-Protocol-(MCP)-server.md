@@ -249,6 +249,24 @@ result = await call_server_tool(
 )
 ```
 
+## Web chat
+
+To support the [napistu.com](napistu.com) chatbot, the MCP server can expose chat functionality with `enable_chat` in its profile. This exposes three endpoints. These can be easily tested with curl by substituting the appropriate server address (local: "http://127.0.0.1:8765"), (production: "https://napistu-mcp-server-844820030839.us-west1.run.app"):
+
+```bash
+# for usage
+curl https://napistu-mcp-server-844820030839.us-west1.run.app/api/stats
+
+# for health
+curl https://napistu-mcp-server-844820030839.us-west1.run.app/api/health
+
+# for chat
+curl -X POST <<SERVER>/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"content": "How do I install Napistu?"}'
+```
+
+
 ## Health Monitoring
 
 The server provides comprehensive health monitoring through component state tracking:

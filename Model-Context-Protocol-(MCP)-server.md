@@ -255,13 +255,13 @@ To support the [napistu.com](napistu.com) chatbot, the MCP server can expose cha
 
 ```bash
 # for usage
-curl <<SERVER>/api/stats
+curl <<SERVER>>/api/stats
 
 # for health
-curl <<SERVER>/api/health
+curl <<SERVER>>/api/health
 
 # for chat
-curl -X POST <<SERVER>/api/chat \
+curl -X POST <<SERVER>>/api/chat \
   -H "Content-Type: application/json" \
   -d '{"content": "How do I install Napistu?"}'
 ```

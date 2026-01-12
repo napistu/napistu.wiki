@@ -141,3 +141,42 @@ python -m napistu.mcp health --url https://napistu-mcp-server-844820030839.us-we
 # Compare local vs production
 python -m napistu.mcp compare --local-url http://127.0.0.1:8765 --remote-url https://napistu-mcp-server-844820030839.us-west1.run.app
 ```
+
+### Docker Image Cleanup in Artifact Registry
+
+To limit cost only the most recent handful of images are saved in Artifact Registry. Here is the `cleanup-policy.json`:
+
+```json
+[
+  {
+    "name": "keep-latest",
+    "action": {"type": "Keep"},
+    "condition": {
+      "tagState": "tagged",
+      "tagPrefixes": ["latest"]
+    }
+  },
+  {
+    "name": "keep-recent-versions",
+    "action": {"type": "Keep"},
+    "mostRecentVersions": {
+      "keepCount": 5
+    }
+  },
+  {
+    "name": "delete-untagged",
+    "action": {"type": "Delete"},
+    "condition": {
+      "tagState": "untagged",
+      "olderThan": "7d"
+    }
+  },
+  {
+    "name": "delete-old",
+    "action": {"type": "Delete"},
+    "condition": {
+      "tagState": "any"
+    }
+  }
+]
+```

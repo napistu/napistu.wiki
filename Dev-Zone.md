@@ -12,4 +12,6 @@ git submodule add https://github.com/napistu/napistu-r.git ./lib/napistu-r
 git submodule add https://github.com/napistu/napistu-scrapyard.git ./lib/napistu-scrapyard
 git submodule add https://github.com/napistu/napistu-nextflow.git ./lib/napistu-nextflow
 git submodule add https://github.com/napistu/napistu-torch.git ./lib/napistu-torch
+git submodule add https://github.com/napistu/napistu-binding.git ./lib/napistu-binding
+
 ```

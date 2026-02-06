@@ -157,21 +157,18 @@ To limit cost only the most recent handful of images are saved in Artifact Regis
     }
   },
   {
-    "name": "keep-most-recent-arm",
-    "action": {"type": "Keep"},
-    "condition": {
-      "tagState": "tagged",
-      "tagPrefixes": ["arm64-"]
-    },
-    "mostRecentVersions": {
-      "keepCount": 1
-    }
-  },
-  {
     "name": "keep-recent-versions",
     "action": {"type": "Keep"},
     "mostRecentVersions": {
       "keepCount": 5
+    }
+  },
+  {
+    "name": "keep-arm-images",
+    "action": {"type": "Keep"},
+    "condition": {
+      "tagState": "tagged",
+      "tagPrefixes": ["arm64-"]
     }
   },
   {

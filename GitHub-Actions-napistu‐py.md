@@ -185,9 +185,16 @@ To limit cost only the most recent handful of images are saved in Artifact Regis
 ]
 ```
 
-To update the cleanup policy run:
+To see the current policy:
 
-```zsh
+```bash
+gcloud artifacts repositories describe napistu-images \
+  --location=us-west1
+```
+
+To update the cleanup policy:
+
+```bash
 gcloud artifacts repositories set-cleanup-policies napistu-images \
   --location=us-west1 \
   --policy=cleanup-policy.json

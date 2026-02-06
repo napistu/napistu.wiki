@@ -157,6 +157,17 @@ To limit cost only the most recent handful of images are saved in Artifact Regis
     }
   },
   {
+    "name": "keep-most-recent-arm",
+    "action": {"type": "Keep"},
+    "condition": {
+      "tagState": "tagged",
+      "tagPrefixes": ["arm64-"]
+    },
+    "mostRecentVersions": {
+      "keepCount": 1
+    }
+  },
+  {
     "name": "keep-recent-versions",
     "action": {"type": "Keep"},
     "mostRecentVersions": {
@@ -170,13 +181,14 @@ To limit cost only the most recent handful of images are saved in Artifact Regis
       "tagState": "untagged",
       "olderThan": "7d"
     }
-  },
-  {
-    "name": "delete-old",
-    "action": {"type": "Delete"},
-    "condition": {
-      "tagState": "any"
-    }
   }
 ]
+```
+
+To update the cleanup policy run:
+
+```zsh
+gcloud artifacts repositories set-cleanup-policies napistu-images \
+  --location=us-west1 \
+  --policy=cleanup-policy.json
 ```
